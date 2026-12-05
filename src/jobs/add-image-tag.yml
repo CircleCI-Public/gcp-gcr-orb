@@ -66,6 +66,18 @@ parameters:
     default: false
     description: Set to true to enable OIDC
 
+  oidc_token_version:
+    type: enum
+    enum: ["v1", "v3"]
+    default: "v1"
+    description: |
+      OIDC token version used to authenticate when use_oidc is true. V3 tokens
+      add the checkout source and ref and the config source and ref as claims,
+      so the workload identity provider's attribute condition can require that
+      both the checked-out code and the pipeline config come from a protected
+      branch. The provider's attribute mapping and condition must match the V3
+      token, see https://circleci.com/docs/guides/permissions-authentication/openid-connect-tokens/
+
   google_project_number:
     type: env_var_name
     default: GOOGLE_PROJECT_NUMBER
@@ -105,6 +117,7 @@ steps:
       version: <<parameters.gcloud_version>>
       components: <<parameters.gcloud_components>>
       use_oidc: << parameters.use_oidc >>
+      oidc_token_version: << parameters.oidc_token_version >>
       google_project_number: << parameters.google_project_number >>
       workload_identity_pool_id: << parameters.workload_identity_pool_id >>
       workload_identity_pool_provider_id: << parameters.workload_identity_pool_provider_id >>
