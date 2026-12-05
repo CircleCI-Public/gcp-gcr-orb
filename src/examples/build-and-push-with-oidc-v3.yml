@@ -1,0 +1,19 @@
+description: >
+  Log into Google Cloud Platform with OIDC using a V3 token, then build and push image to GCR. The workload identity
+  provider must be configured for V3 tokens, see https://circleci.com/docs/guides/permissions-authentication/openid-connect-tokens/
+
+usage:
+  version: 2.1
+
+  orbs:
+    gcp-gcr: circleci/gcp-gcr@x.y.z
+
+  workflows:
+    build_and_push_image:
+      jobs:
+        - gcp-gcr/build-and-push-image:
+            context: myContext # your context containing the OIDC workload identity variables
+            registry-url: us.gcr.io # gcr.io, eu.gcr.io, asia.gcr.io
+            image: my-image # your image name
+            use_oidc: true
+            oidc_token_version: v3
